@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atulaya Phlebotomist Knowledge Assessment</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --red: #C0392B;
+    --red-deep: #922B21;
+    --red-light: #F5B7B1;
+    --red-bg: #FDEDEC;
+    --cream: #FEF9F4;
+    --sand: #F2E8DC;
+    --charcoal: #1C1C1E;
+    --mid: #5A5A5A;
+    --light: #9A9A9A;
+    --border: #E5DDD4;
+    --green: #1E8449;
+    --green-bg: #EAFAF1;
+    --amber: #D68910;
+    --amber-bg: #FEF9E7;
+    --white: #FFFFFF;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--red-deep);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 32px 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-bg-circles {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .header-bg-circles::before {
+    content: '';
+    position: absolute;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 60px solid rgba(255,255,255,0.06);
+    top: -120px; right: -80px;
+  }
+  .header-bg-circles::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 40px solid rgba(255,255,255,0.05);
+    bottom: -60px; left: 40px;
+  }
+  .logo-row {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+  }
+  .logo-mark {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    backdrop-filter: blur(4px);
+  }
+  .logo-text {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .header p {
+    font-size: 15px;
+    opacity: 0.75;
+    font-weight: 300;
+  }
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.15);
+    border-radius: 100px;
+    height: 6px;
+    margin-top: 28px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: white;
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+  .progress-label {
+    margin-top: 8px;
+    font-size: 12px;
+    opacity: 0.65;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── MAIN AREA ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── SECTION CHIPS ── */
+  .section-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--red-bg);
+    color: var(--red-deep);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  /* ── QUESTION CARD ── */
+  .question-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: fadeSlideIn 0.4s ease both;
+  }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .question-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+  .q-number {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.55;
+    margin-bottom: 24px;
+    color: var(--charcoal);
+  }
+
+  /* Options */
+  .options-grid { display: flex; flex-direction: column; gap: 10px; }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--cream);
+    cursor: pointer;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    color: var(--charcoal);
+    font-weight: 400;
+    line-height: 1.5;
+    transition: all 0.18s ease;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red-deep);
+  }
+  .option-letter {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mid);
+    transition: all 0.18s ease;
+    flex-shrink: 0;
+  }
+  .option-btn:hover:not(:disabled) .option-letter {
+    background: var(--red);
+    color: white;
+  }
+
+  /* answered states */
+  .option-btn.correct {
+    border-color: var(--green);
+    background: var(--green-bg);
+    color: var(--green);
+  }
+  .option-btn.correct .option-letter {
+    background: var(--green);
+    color: white;
+  }
+  .option-btn.wrong {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red);
+  }
+  .option-btn.wrong .option-letter {
+    background: var(--red);
+    color: white;
+  }
+  .option-btn.dimmed {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .option-btn:disabled { cursor: not-allowed; }
+
+  /* Feedback */
+  .feedback {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    font-weight: 400;
+    display: none;
+  }
+  .feedback.show { display: block; animation: fadeIn 0.3s ease; }
+  .feedback.correct { background: var(--green-bg); color: #145A32; border: 1px solid #A9DFBF; }
+  .feedback.wrong   { background: var(--red-bg);   color: var(--red-deep); border: 1px solid var(--red-light); }
+  .feedback strong { font-weight: 600; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* True/False */
+  .tf-row { display: flex; gap: 12px; }
+  .tf-btn {
+    flex: 1;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--cream);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.18s ease;
+  }
+  .tf-btn:hover:not(:disabled) {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red-deep);
+  }
+  .tf-btn.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+  .tf-btn.wrong   { border-color: var(--red);   background: var(--red-bg);   color: var(--red); }
+  .tf-btn.dimmed  { opacity: 0.4; cursor: not-allowed; }
+  .tf-btn:disabled { cursor: not-allowed; }
+
+  /* Scenario */
+  .scenario-box {
+    background: var(--sand);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--red);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--charcoal);
+  }
+  .scenario-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+
+  /* Section dividers */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 28px;
+  }
+  .section-divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-divider-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--charcoal);
+    white-space: nowrap;
+  }
+
+  /* Submit / Results */
+  .submit-area {
+    text-align: center;
+    padding: 40px 0 20px;
+  }
+  .submit-btn {
+    background: var(--red-deep);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 16px 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 20px rgba(192,57,43,0.35);
+  }
+  .submit-btn:hover { background: #A93226; transform: translateY(-2px); box-shadow: 0 6px 28px rgba(192,57,43,0.4); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* Results panel */
+  .results-panel {
+    display: none;
+    background: var(--white);
+    border-radius: 24px;
+    padding: 48px 40px;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    margin: 32px 0;
+    border: 1px solid var(--border);
+    animation: fadeSlideIn 0.5s ease both;
+  }
+  .results-panel.show { display: block; }
+
+  .score-ring {
+    width: 140px; height: 140px;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring circle {
+    fill: none;
+    stroke-width: 10;
+    stroke-linecap: round;
+  }
+  .score-track { stroke: var(--border); }
+  .score-fill { stroke: var(--red); transition: stroke-dashoffset 1s cubic-bezier(0.4,0,0.2,1); }
+  .score-fill.pass { stroke: var(--green); }
+  .score-center {
+    position: absolute;
+    inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .score-pct {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--charcoal);
+  }
+  .score-label {
+    font-size: 11px;
+    color: var(--light);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .results-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  .results-sub {
+    font-size: 15px;
+    color: var(--mid);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .results-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+  .stat-box {
+    text-align: center;
+  }
+  .stat-box .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    line-height: 1;
+  }
+  .stat-box .lbl {
+    font-size: 12px;
+    color: var(--light);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+  .stat-box.green .num { color: var(--green); }
+  .stat-box.red .num { color: var(--red); }
+
+  .retry-btn {
+    background: transparent;
+    border: 1.5px solid var(--red);
+    color: var(--red);
+    border-radius: 12px;
+    padding: 12px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .retry-btn:hover { background: var(--red); color: white; }
+
+  .badge {
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .badge.pass { background: var(--green-bg); color: var(--green); }
+  .badge.fail { background: var(--red-bg); color: var(--red); }
+
+  .sticky-score {
+    position: fixed;
+    top: 16px; right: 16px;
+    background: white;
+    border-radius: 12px;
+    padding: 10px 16px;
+    box-shadow: var(--shadow);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mid);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 100;
+    border: 1px solid var(--border);
+  }
+  .sticky-score span { color: var(--red-deep); font-family: 'DM Serif Display', serif; font-size: 16px; }
+
+  @media (max-width: 600px) {
+    .question-card { padding: 24px; }
+    .results-stats { gap: 20px; }
+    .results-panel { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── MODAL OVERLAY ── -->
+<style>
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(28,28,30,0.7);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .modal-box {
+    background: white;
+    border-radius: 24px;
+    padding: 48px 40px;
+    max-width: 460px;
+    width: 100%;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: fadeSlideIn 0.4s ease both;
+  }
+  .modal-logo { font-size: 48px; margin-bottom: 16px; }
+  .modal-box h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: #1C1C1E;
+    margin-bottom: 8px;
+  }
+  .modal-box p {
+    font-size: 14px;
+    color: #5A5A5A;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+  .modal-input-group { text-align: left; margin-bottom: 24px; }
+  .modal-input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #5A5A5A;
+    margin-bottom: 8px;
+  }
+  .modal-input-group input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1.5px solid #E5DDD4;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: #1C1C1E;
+    background: #FEF9F4;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .modal-input-group input:focus { border-color: #C0392B; }
+  .modal-start-btn {
+    width: 100%;
+    background: #922B21;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 20px rgba(192,57,43,0.35);
+  }
+  .modal-start-btn:hover { background: #A93226; transform: translateY(-2px); }
+  .modal-error {
+    color: #C0392B;
+    font-size: 13px;
+    margin-top: 10px;
+    display: none;
+  }
+</style>
+
+<div class="modal-overlay" id="startModal">
+  <div class="modal-box">
+    <div class="modal-logo">🩺</div>
+    <h2>Welcome to the Assessment</h2>
+    <p>Please enter your name to begin the <strong>Atulaya Phlebotomist Knowledge Assessment</strong>. Your result will be recorded.</p>
+    <div class="modal-input-group">
+      <label>Your Full Name</label>
+      <input type="text" id="participantName" placeholder="e.g. Rahul Sharma" autocomplete="name" />
+    </div>
+    <button class="modal-start-btn" onclick="startQuiz()">Start Assessment →</button>
+    <div class="modal-error" id="modalError">Please enter your name to continue.</div>
+  </div>
+</div>
+
+<div class="header">
+  <div class="header-bg-circles"></div>
+  <div class="header-inner">
+    <div class="logo-row">
+      <div class="logo-mark">🩺</div>
+      <div class="logo-text">Atulaya Healthcare</div>
+    </div>
+    <h1>Phlebotomist Knowledge Assessment</h1>
+    <p>Test your understanding of soft skills, safety protocols, and patient care standards</p>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">0 of 30 answered</div>
+  </div>
+</div>
+
+<div class="sticky-score" id="stickyScore">
+  Score: <span id="liveScore">0</span> / 30
+</div>
+
+<div class="main">
+
+  <!-- ───── SECTION 1: Role & Mindset ───── -->
+  <div class="section-divider">
+    <div class="section-divider-line"></div>
+    <div class="section-divider-title">Module 1–3 · Role, Communication & Grooming</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="question-card" style="animation-delay:0.05s">
+    <div class="q-number">Question 1</div>
+    <div class="section-chip">🩺 Role & Mindset</div>
+    <div class="q-text">As an Atulaya home collection phlebotomist, you are primarily responsible for which of the following?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,1,'B')" data-qid="1" data-opt="A"><span class="option-letter">A</span> Processing samples at the laboratory</button>
+      <button class="option-btn" onclick="answer(this,1,'B')" data-qid="1" data-opt="B"><span class="option-letter">B</span> Being the face of Atulaya at the patient's doorstep and ensuring a quality brand experience</button>
+      <button class="option-btn" onclick="answer(this,1,'B')" data-qid="1" data-opt="C"><span class="option-letter">C</span> Diagnosing patient conditions based on symptoms</button>
+      <button class="option-btn" onclick="answer(this,1,'B')" data-qid="1" data-opt="D"><span class="option-letter">D</span> Managing the appointment booking system</button>
+    </div>
+    <div class="feedback" id="fb1">✅ <strong>Correct!</strong> You are Atulaya's most important touchpoint with the patient — a Brand Ambassador, Care Giver, and Quality Keeper all in one.</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-card" style="animation-delay:0.1s">
+    <div class="q-number">Question 2</div>
+    <div class="section-chip">🩺 Role & Mindset</div>
+    <div class="q-text">Which of the following best describes the correct mindset a phlebotomist should have?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,2,'C')" data-opt="A"><span class="option-letter">A</span> Complete the collection quickly and move to the next patient</button>
+      <button class="option-btn" onclick="answer(this,2,'C')" data-opt="B"><span class="option-letter">B</span> Follow only the instructions given by the doctor</button>
+      <button class="option-btn" onclick="answer(this,2,'C')" data-opt="C"><span class="option-letter">C</span> Every patient interaction matters — punctuality is respect, and when in doubt, follow protocol and escalate</button>
+      <button class="option-btn" onclick="answer(this,2,'C')" data-opt="D"><span class="option-letter">D</span> Maintain efficiency by reducing time spent with each patient</button>
+    </div>
+    <div class="feedback" id="fb2">✅ <strong>Correct!</strong> Professionalism begins before you ring the doorbell. Punctuality is a sign of respect for the patient.</div>
+  </div>
+
+  <!-- Q3 TF -->
+  <div class="question-card" style="animation-delay:0.12s">
+    <div class="q-number">Question 3 — True or False</div>
+    <div class="section-chip">💬 Communication</div>
+    <div class="q-text">It is acceptable to use medical jargon while explaining the procedure to a patient, as it conveys professionalism.</div>
+    <div class="tf-row">
+      <button class="tf-btn" onclick="answerTF(this,3,'FALSE')">✅ True</button>
+      <button class="tf-btn" onclick="answerTF(this,3,'FALSE')">❌ False</button>
+    </div>
+    <div class="feedback" id="fb3">✅ <strong>False is correct!</strong> You should use simple language and avoid medical jargon. Confirm the patient's name and DOB before proceeding.</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-card" style="animation-delay:0.14s">
+    <div class="q-number">Question 4</div>
+    <div class="section-chip">💬 Communication</div>
+    <div class="q-text">What is the correct way to introduce yourself when a patient opens the door?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,4,'C')" data-opt="A"><span class="option-letter">A</span> "Atulaya se aaya hoon, sample lena hai."</button>
+      <button class="option-btn" onclick="answer(this,4,'C')" data-opt="B"><span class="option-letter">B</span> Just hold up your ID card and walk in silently</button>
+      <button class="option-btn" onclick="answer(this,4,'C')" data-opt="C"><span class="option-letter">C</span> "Good morning! I'm [Name] from Atulaya Healthcare. I'm here for your scheduled sample collection. May I come in?"</button>
+      <button class="option-btn" onclick="answer(this,4,'C')" data-opt="D"><span class="option-letter">D</span> "Hello, please show me where to sit for the blood draw."</button>
+    </div>
+    <div class="feedback" id="fb4">✅ <strong>Correct!</strong> A warm, professional greeting sets the right tone for the entire visit and reassures the patient.</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-card" style="animation-delay:0.16s">
+    <div class="q-number">Question 5</div>
+    <div class="section-chip">👔 Grooming</div>
+    <div class="q-text">Which of the following is a grooming violation for an Atulaya phlebotomist on duty?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,5,'D')" data-opt="A"><span class="option-letter">A</span> Wearing clean, closed-toe shoes</button>
+      <button class="option-btn" onclick="answer(this,5,'D')" data-opt="B"><span class="option-letter">B</span> Keeping nails short and trimmed</button>
+      <button class="option-btn" onclick="answer(this,5,'D')" data-opt="C"><span class="option-letter">C</span> Carrying a valid Atulaya ID card</button>
+      <button class="option-btn" onclick="answer(this,5,'D')" data-opt="D"><span class="option-letter">D</span> Displaying visible tattoos or piercings on duty</button>
+    </div>
+    <div class="feedback" id="fb5">✅ <strong>Correct!</strong> Displaying tattoos or piercings on duty violates the Atulaya grooming standard. First impressions are built in just 7 seconds.</div>
+  </div>
+
+  <!-- Q6 Scenario -->
+  <div class="question-card" style="animation-delay:0.18s">
+    <div class="q-number">Question 6 — Scenario</div>
+    <div class="section-chip">💬 Communication</div>
+    <div class="scenario-box">
+      <div class="scenario-label">📍 Scenario</div>
+      A patient asks if the blood draw will hurt. You should say:
+    </div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,6,'B')" data-opt="A"><span class="option-letter">A</span> "Nahi nahi, bilkul dard nahi hoga." (False promise)</button>
+      <button class="option-btn" onclick="answer(this,6,'B')" data-opt="B"><span class="option-letter">B</span> "There may be a slight pinch for a second, but I'll be as gentle as I can. Please let me know if you feel uncomfortable."</button>
+      <button class="option-btn" onclick="answer(this,6,'B')" data-opt="C"><span class="option-letter">C</span> "It depends — it hurts for most people."</button>
+      <button class="option-btn" onclick="answer(this,6,'B')" data-opt="D"><span class="option-letter">D</span> Say nothing and proceed with the collection</button>
+    </div>
+    <div class="feedback" id="fb6">✅ <strong>Correct!</strong> Never make false promises about pain. Be honest while staying reassuring and empathetic.</div>
+  </div>
+
+  <!-- ───── SECTION 2: Punctuality & Patient Handling ───── -->
+  <div class="section-divider">
+    <div class="section-divider-line"></div>
+    <div class="section-divider-title">Module 4–5 · Punctuality & Patient Handling</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-card" style="animation-delay:0.2s">
+    <div class="q-number">Question 7</div>
+    <div class="section-chip">⏰ Punctuality</div>
+    <div class="q-text">How early should a phlebotomist report to the hub/reporting center before shift start?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,7,'B')" data-opt="A"><span class="option-letter">A</span> At exactly the shift start time</button>
+      <button class="option-btn" onclick="answer(this,7,'B')" data-opt="B"><span class="option-letter">B</span> 10 minutes before shift start</button>
+      <button class="option-btn" onclick="answer(this,7,'B')" data-opt="C"><span class="option-letter">C</span> 30 minutes before shift start</button>
+      <button class="option-btn" onclick="answer(this,7,'B')" data-opt="D"><span class="option-letter">D</span> Anytime during the first hour</button>
+    </div>
+    <div class="feedback" id="fb7">✅ <strong>Correct!</strong> Be at the hub 10 minutes before shift start. Inform your supervisor if you are delayed.</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-card" style="animation-delay:0.22s">
+    <div class="q-number">Question 8</div>
+    <div class="section-chip">⏰ Punctuality</div>
+    <div class="q-text">When should you call the patient to confirm their appointment before a home visit?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,8,'C')" data-opt="A"><span class="option-letter">A</span> The day before the visit</button>
+      <button class="option-btn" onclick="answer(this,8,'C')" data-opt="B"><span class="option-letter">B</span> Only if the patient calls you first</button>
+      <button class="option-btn" onclick="answer(this,8,'C')" data-opt="C"><span class="option-letter">C</span> 30 minutes before arrival</button>
+      <button class="option-btn" onclick="answer(this,8,'C')" data-opt="D"><span class="option-letter">D</span> When you are already downstairs at their building</button>
+    </div>
+    <div class="feedback" id="fb8">✅ <strong>Correct!</strong> Call the patient 30 minutes before arrival to confirm and announce your ETA accurately.</div>
+  </div>
+
+  <!-- Q9 TF -->
+  <div class="question-card" style="animation-delay:0.24s">
+    <div class="q-number">Question 9 — True or False</div>
+    <div class="section-chip">⏰ Punctuality</div>
+    <div class="q-text">If you are running late for a home visit, you should inform only the patient and not your supervisor.</div>
+    <div class="tf-row">
+      <button class="tf-btn" onclick="answerTF(this,9,'FALSE')">✅ True</button>
+      <button class="tf-btn" onclick="answerTF(this,9,'FALSE')">❌ False</button>
+    </div>
+    <div class="feedback" id="fb9">✅ <strong>False is correct!</strong> If running late, immediately call the patient AND inform your supervisor via the app. Both actions are required.</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-card" style="animation-delay:0.26s">
+    <div class="q-number">Question 10</div>
+    <div class="section-chip">❤️ Patient Handling</div>
+    <div class="q-text">When handling an anxious patient, which approach is most appropriate?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,10,'B')" data-opt="A"><span class="option-letter">A</span> Work as quickly as possible and avoid conversation</button>
+      <button class="option-btn" onclick="answer(this,10,'B')" data-opt="B"><span class="option-letter">B</span> Acknowledge their fear, explain each step before doing it, and use a calm, steady voice throughout</button>
+      <button class="option-btn" onclick="answer(this,10,'B')" data-opt="C"><span class="option-letter">C</span> Tell them there is nothing to worry about</button>
+      <button class="option-btn" onclick="answer(this,10,'B')" data-opt="D"><span class="option-letter">D</span> Ask them to come to the lab instead since it is easier</button>
+    </div>
+    <div class="feedback" id="fb10">✅ <strong>Correct!</strong> Acknowledge their fear, explain each step, distract with light conversation, and use a calm, steady voice throughout the procedure.</div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question-card" style="animation-delay:0.28s">
+    <div class="q-number">Question 11</div>
+    <div class="section-chip">❤️ Patient Handling</div>
+    <div class="q-text">When collecting samples from a pediatric (child) patient, which of the following is MOST important?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,11,'C')" data-opt="A"><span class="option-letter">A</span> Complete the procedure very fast without explanation</button>
+      <button class="option-btn" onclick="answer(this,11,'C')" data-opt="B"><span class="option-letter">B</span> Ask the parents to leave the room</button>
+      <button class="option-btn" onclick="answer(this,11,'C')" data-opt="C"><span class="option-letter">C</span> Always involve the parent/guardian, use child-friendly language, and praise and reassure after the procedure</button>
+      <button class="option-btn" onclick="answer(this,11,'C')" data-opt="D"><span class="option-letter">D</span> Use the same approach as with an adult patient</button>
+    </div>
+    <div class="feedback" id="fb11">✅ <strong>Correct!</strong> For pediatric patients: always involve the parent/guardian, use child-friendly language, never lie about pain, and praise them after.</div>
+  </div>
+
+  <!-- Q12 Scenario -->
+  <div class="question-card" style="animation-delay:0.3s">
+    <div class="q-number">Question 12 — Scenario</div>
+    <div class="section-chip">❤️ Patient Handling</div>
+    <div class="scenario-box">
+      <div class="scenario-label">📍 Scenario</div>
+      Mid-collection, the patient flinches and pulls their hand away. What is the correct response?
+    </div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,12,'C')" data-opt="A"><span class="option-letter">A</span> "Arre, haath mat hilao! Sample kharab ho jayega."</button>
+      <button class="option-btn" onclick="answer(this,12,'C')" data-opt="B"><span class="option-letter">B</span> Stop the procedure and tell the patient to reschedule</button>
+      <button class="option-btn" onclick="answer(this,12,'C')" data-opt="C"><span class="option-letter">C</span> "It's okay, take a breath. I'll pause for a moment. Let me know when you're comfortable to continue."</button>
+      <button class="option-btn" onclick="answer(this,12,'C')" data-opt="D"><span class="option-letter">D</span> Continue quickly without acknowledging the patient</button>
+    </div>
+    <div class="feedback" id="fb12">✅ <strong>Correct!</strong> Always pause, acknowledge the patient's discomfort, and wait for their signal before continuing. Never rush or scold.</div>
+  </div>
+
+  <!-- ───── SECTION 3: Safety, Ethics & Complaints ───── -->
+  <div class="section-divider">
+    <div class="section-divider-line"></div>
+    <div class="section-divider-title">Module 6–7 · Complaints, Safety & Ethics</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="question-card" style="animation-delay:0.32s">
+    <div class="q-number">Question 13</div>
+    <div class="section-chip">🛑 Complaints</div>
+    <div class="q-text">A patient raises a complaint. What is the FIRST step you should take?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,13,'A')" data-opt="A"><span class="option-letter">A</span> Stop everything, let the patient fully express their concern, and do not interrupt</button>
+      <button class="option-btn" onclick="answer(this,13,'A')" data-opt="B"><span class="option-letter">B</span> Immediately call your supervisor</button>
+      <button class="option-btn" onclick="answer(this,13,'A')" data-opt="C"><span class="option-letter">C</span> Explain your side of the situation</button>
+      <button class="option-btn" onclick="answer(this,13,'A')" data-opt="D"><span class="option-letter">D</span> Log it in the app first</button>
+    </div>
+    <div class="feedback" id="fb13">✅ <strong>Correct!</strong> Step 1 is to Stop & Listen — do not interrupt, allow full expression, never raise your voice or argue.</div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="question-card" style="animation-delay:0.34s">
+    <div class="q-number">Question 14</div>
+    <div class="section-chip">🛑 Complaints</div>
+    <div class="q-text">After acknowledging a patient complaint, if it is beyond your authority to resolve, within how many minutes must you escalate to your supervisor via the app?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,14,'C')" data-opt="A"><span class="option-letter">A</span> 15 minutes</button>
+      <button class="option-btn" onclick="answer(this,14,'C')" data-opt="B"><span class="option-letter">B</span> 10 minutes</button>
+      <button class="option-btn" onclick="answer(this,14,'C')" data-opt="C"><span class="option-letter">C</span> 5 minutes</button>
+      <button class="option-btn" onclick="answer(this,14,'C')" data-opt="D"><span class="option-letter">D</span> End of the shift</button>
+    </div>
+    <div class="feedback" id="fb14">✅ <strong>Correct!</strong> Escalate to your supervisor within 5 minutes if the complaint is not within your authority to resolve.</div>
+  </div>
+
+  <!-- Q15 TF -->
+  <div class="question-card" style="animation-delay:0.36s">
+    <div class="q-number">Question 15 — True or False</div>
+    <div class="section-chip">🛑 Complaints</div>
+    <div class="q-text">Not every complaint needs to be documented in the app — only serious ones require logging.</div>
+    <div class="tf-row">
+      <button class="tf-btn" onclick="answerTF(this,15,'FALSE')">✅ True</button>
+      <button class="tf-btn" onclick="answerTF(this,15,'FALSE')">❌ False</button>
+    </div>
+    <div class="feedback" id="fb15">✅ <strong>False is correct!</strong> Every complaint must be recorded in the app with the time, nature of issue, and action taken — no exceptions.</div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="question-card" style="animation-delay:0.38s">
+    <div class="q-number">Question 16</div>
+    <div class="section-chip">🧤 Safety</div>
+    <div class="q-text">Which of the following is the CORRECT needle safety practice?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,16,'D')" data-opt="A"><span class="option-letter">A</span> Recap used needles with both hands to save time</button>
+      <button class="option-btn" onclick="answer(this,16,'D')" data-opt="B"><span class="option-letter">B</span> Reuse needles if a second tube is needed from the same patient</button>
+      <button class="option-btn" onclick="answer(this,16,'D')" data-opt="C"><span class="option-letter">C</span> Place used needles in any available container</button>
+      <button class="option-btn" onclick="answer(this,16,'D')" data-opt="D"><span class="option-letter">D</span> Use only new, sterile needles; never recap with two hands; dispose in designated safety boxes</button>
+    </div>
+    <div class="feedback" id="fb16">✅ <strong>Correct!</strong> Never reuse needles, never recap with two hands, and always dispose in designated sharps safety boxes.</div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="question-card" style="animation-delay:0.4s">
+    <div class="q-number">Question 17</div>
+    <div class="section-chip">🔒 Privacy & Ethics</div>
+    <div class="q-text">Which of the following is an ethical violation for a phlebotomist?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,17,'B')" data-opt="A"><span class="option-letter">A</span> Confirming patient identity discreetly</button>
+      <button class="option-btn" onclick="answer(this,17,'B')" data-opt="B"><span class="option-letter">B</span> Accepting a small cash tip from a grateful patient</button>
+      <button class="option-btn" onclick="answer(this,17,'B')" data-opt="C"><span class="option-letter">C</span> Reporting a suspicious situation to your supervisor</button>
+      <button class="option-btn" onclick="answer(this,17,'B')" data-opt="D"><span class="option-letter">D</span> Logging into the app with your own credentials</button>
+    </div>
+    <div class="feedback" id="fb17">✅ <strong>Correct!</strong> You must never accept money, gifts, or tips from patients. This is a clear ethical violation under Atulaya standards.</div>
+  </div>
+
+  <!-- Q18 TF -->
+  <div class="question-card" style="animation-delay:0.42s">
+    <div class="q-number">Question 18 — True or False</div>
+    <div class="section-chip">🔒 Privacy</div>
+    <div class="q-text">It is acceptable to photograph a patient's home to document the visit conditions, as long as the patient is not in the photo.</div>
+    <div class="tf-row">
+      <button class="tf-btn" onclick="answerTF(this,18,'FALSE')">✅ True</button>
+      <button class="tf-btn" onclick="answerTF(this,18,'FALSE')">❌ False</button>
+    </div>
+    <div class="feedback" id="fb18">✅ <strong>False is correct!</strong> You must never photograph patients OR their homes. Patient privacy extends to their personal living environment.</div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="question-card" style="animation-delay:0.44s">
+    <div class="q-number">Question 19</div>
+    <div class="section-chip">🧤 Infection Control</div>
+    <div class="q-text">When must a phlebotomist wash or sanitize their hands during a home visit?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,19,'D')" data-opt="A"><span class="option-letter">A</span> Only after the sample collection</button>
+      <button class="option-btn" onclick="answer(this,19,'D')" data-opt="B"><span class="option-letter">B</span> Only before the sample collection</button>
+      <button class="option-btn" onclick="answer(this,19,'D')" data-opt="C"><span class="option-letter">C</span> Only if the patient requests it</button>
+      <button class="option-btn" onclick="answer(this,19,'D')" data-opt="D"><span class="option-letter">D</span> Both before AND after each visit</button>
+    </div>
+    <div class="feedback" id="fb19">✅ <strong>Correct!</strong> Always wash/sanitize hands before AND after each visit. This is a non-negotiable infection control standard.</div>
+  </div>
+
+  <!-- ───── SECTION 4: Digital Tools & Scenarios ───── -->
+  <div class="section-divider">
+    <div class="section-divider-line"></div>
+    <div class="section-divider-title">Module 8–10 · Digital Tools & Real-Life Scenarios</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="question-card" style="animation-delay:0.46s">
+    <div class="q-number">Question 20</div>
+    <div class="section-chip">📱 Digital Tools</div>
+    <div class="q-text">When should the sample collection status be updated in the Atulaya app?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,20,'B')" data-opt="A"><span class="option-letter">A</span> At the end of your shift, all at once</button>
+      <button class="option-btn" onclick="answer(this,20,'B')" data-opt="B"><span class="option-letter">B</span> In real time — immediately after each collection</button>
+      <button class="option-btn" onclick="answer(this,20,'B')" data-opt="C"><span class="option-letter">C</span> Only when the lab sends a reminder</button>
+      <button class="option-btn" onclick="answer(this,20,'B')" data-opt="D"><span class="option-letter">D</span> Only for unsuccessful collections</button>
+    </div>
+    <div class="feedback" id="fb20">✅ <strong>Correct!</strong> Use technology accurately and in real time. Data integrity starts with you — update the app immediately after each collection.</div>
+  </div>
+
+  <!-- Q21 TF -->
+  <div class="question-card" style="animation-delay:0.48s">
+    <div class="q-number">Question 21 — True or False</div>
+    <div class="section-chip">📱 Digital Tools</div>
+    <div class="q-text">You can share your app login credentials with a colleague if they forget their password and have an urgent update to make.</div>
+    <div class="tf-row">
+      <button class="tf-btn" onclick="answerTF(this,21,'FALSE')">✅ True</button>
+      <button class="tf-btn" onclick="answerTF(this,21,'FALSE')">❌ False</button>
+    </div>
+    <div class="feedback" id="fb21">✅ <strong>False is correct!</strong> Login with your own credentials only. Sharing login details is a security and ethics violation.</div>
+  </div>
+
+  <!-- Q22 Scenario -->
+  <div class="question-card" style="animation-delay:0.5s">
+    <div class="q-number">Question 22 — Scenario</div>
+    <div class="section-chip">💬 Real-Life Scenario</div>
+    <div class="scenario-box">
+      <div class="scenario-label">📍 Scenario</div>
+      An elderly patient asks why so many tubes are needed. What is the best response?
+    </div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,22,'C')" data-opt="A"><span class="option-letter">A</span> "Doctor ne likha hai toh lena padega." (Dismissive)</button>
+      <button class="option-btn" onclick="answer(this,22,'C')" data-opt="B"><span class="option-letter">B</span> Ignore the question and proceed</button>
+      <button class="option-btn" onclick="answer(this,22,'C')" data-opt="C"><span class="option-letter">C</span> "Each tube is for a different test your doctor requested. It's all part of the same blood draw — we just need to fill each vial."</button>
+      <button class="option-btn" onclick="answer(this,22,'C')" data-opt="D"><span class="option-letter">D</span> "I'm not sure, you'll have to ask the doctor."</button>
+    </div>
+    <div class="feedback" id="fb22">✅ <strong>Correct!</strong> Always explain clearly and calmly. Never be dismissive — patients deserve to understand what is happening to their body.</div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="question-card" style="animation-delay:0.52s">
+    <div class="q-number">Question 23</div>
+    <div class="section-chip">💬 Real-Life Scenario</div>
+    <div class="q-text">A very elderly patient is slow to respond and takes time to get ready. What is the correct approach?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,23,'C')" data-opt="A"><span class="option-letter">A</span> "Jaldi karo aunty, bahut patients hain aur mujhe late ho raha hai."</button>
+      <button class="option-btn" onclick="answer(this,23,'C')" data-opt="B"><span class="option-letter">B</span> Call your supervisor and ask them to reschedule</button>
+      <button class="option-btn" onclick="answer(this,23,'C')" data-opt="C"><span class="option-letter">C</span> "Please take your time. I'm here for you — there's no rush at all."</button>
+      <button class="option-btn" onclick="answer(this,23,'C')" data-opt="D"><span class="option-letter">D</span> Start setting up your equipment to signal urgency</button>
+    </div>
+    <div class="feedback" id="fb23">✅ <strong>Correct!</strong> Always give elderly patients all the time they need. Patience and empathy are core Atulaya values.</div>
+  </div>
+
+  <!-- Q24 Scenario -->
+  <div class="question-card" style="animation-delay:0.54s">
+    <div class="q-number">Question 24 — Scenario</div>
+    <div class="section-chip">🛑 Handling Difficult Situations</div>
+    <div class="scenario-box">
+      <div class="scenario-label">📍 Scenario</div>
+      A family member becomes very aggressive and starts shouting at you. What is the correct action?
+    </div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,24,'D')" data-opt="A"><span class="option-letter">A</span> Shout back and defend your work</button>
+      <button class="option-btn" onclick="answer(this,24,'D')" data-opt="B"><span class="option-letter">B</span> Threaten to leave and not complete the collection</button>
+      <button class="option-btn" onclick="answer(this,24,'D')" data-opt="C"><span class="option-letter">C</span> Continue working and ignore them completely</button>
+      <button class="option-btn" onclick="answer(this,24,'D')" data-opt="D"><span class="option-letter">D</span> Stay calm, speak softly, apologize sincerely, escalate to supervisor immediately — and if unsafe, leave politely and call supervisor</button>
+    </div>
+    <div class="feedback" id="fb24">✅ <strong>Correct!</strong> Your composure de-escalates them. Stay calm, speak softly, escalate. If the situation feels physically unsafe — leave politely and call your supervisor immediately.</div>
+  </div>
+
+  <!-- Q25 TF -->
+  <div class="question-card" style="animation-delay:0.56s">
+    <div class="q-number">Question 25 — True or False</div>
+    <div class="section-chip">⏰ Preparation</div>
+    <div class="q-text">Reviewing your schedule, route, kit, and consumables should be done the morning of your shift, not the night before.</div>
+    <div class="tf-row">
+      <button class="tf-btn" onclick="answerTF(this,25,'FALSE')">✅ True</button>
+      <button class="tf-btn" onclick="answerTF(this,25,'FALSE')">❌ False</button>
+    </div>
+    <div class="feedback" id="fb25">✅ <strong>False is correct!</strong> You should check your schedule, route, kit, and consumables the evening BEFORE your shift — not the morning of.</div>
+  </div>
+
+  <!-- Q26 -->
+  <div class="question-card" style="animation-delay:0.58s">
+    <div class="q-number">Question 26</div>
+    <div class="section-chip">💬 Communication</div>
+    <div class="q-text">You have successfully completed the blood collection. What is the ideal way to conclude the visit?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,26,'C')" data-opt="A"><span class="option-letter">A</span> "Ho gaya." (Pack up and leave quickly)</button>
+      <button class="option-btn" onclick="answer(this,26,'C')" data-opt="B"><span class="option-letter">B</span> Ask for a glass of water and rest for a few minutes</button>
+      <button class="option-btn" onclick="answer(this,26,'C')" data-opt="C"><span class="option-letter">C</span> "We're all done! Please keep pressure here for about a minute. Thank you so much for your cooperation. Have a healthy day!"</button>
+      <button class="option-btn" onclick="answer(this,26,'C')" data-opt="D"><span class="option-letter">D</span> Tell the patient their results will come tomorrow</button>
+    </div>
+    <div class="feedback" id="fb26">✅ <strong>Correct!</strong> Always give aftercare instructions, thank the patient for their cooperation, and close the visit warmly and professionally.</div>
+  </div>
+
+  <!-- Q27 -->
+  <div class="question-card" style="animation-delay:0.6s">
+    <div class="q-number">Question 27</div>
+    <div class="section-chip">🔒 Consent & Ethics</div>
+    <div class="q-text">Under which condition can you begin sample collection from a patient?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,27,'B')" data-opt="A"><span class="option-letter">A</span> As soon as you enter the home and the patient doesn't object</button>
+      <button class="option-btn" onclick="answer(this,27,'B')" data-opt="B"><span class="option-letter">B</span> Only after obtaining proper consent and confirming patient identity</button>
+      <button class="option-btn" onclick="answer(this,27,'B')" data-opt="C"><span class="option-letter">C</span> Once you have verified the prescription</button>
+      <button class="option-btn" onclick="answer(this,27,'B')" data-opt="D"><span class="option-letter">D</span> If the patient has previously been a regular Atulaya customer</button>
+    </div>
+    <div class="feedback" id="fb27">✅ <strong>Correct!</strong> Do not collect samples without proper consent. Confirm identity discreetly before beginning.</div>
+  </div>
+
+  <!-- Q28 -->
+  <div class="question-card" style="animation-delay:0.62s">
+    <div class="q-number">Question 28</div>
+    <div class="section-chip">❤️ Patient Handling</div>
+    <div class="q-text">When handling a bedridden or seriously ill patient, what additional step is critical?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,28,'C')" data-opt="A"><span class="option-letter">A</span> Proceed as normal and avoid bothering caregivers</button>
+      <button class="option-btn" onclick="answer(this,28,'C')" data-opt="B"><span class="option-letter">B</span> Always ask the patient to sit up straight for the collection</button>
+      <button class="option-btn" onclick="answer(this,28,'C')" data-opt="C"><span class="option-letter">C</span> Coordinate with the caregiver/family, adapt position to their comfort, work quickly but gently, and document any observations in the app</button>
+      <button class="option-btn" onclick="answer(this,28,'C')" data-opt="D"><span class="option-letter">D</span> Refuse collection if the patient is unable to sit</button>
+    </div>
+    <div class="feedback" id="fb28">✅ <strong>Correct!</strong> For bedridden patients: coordinate with caregivers, adapt to their position, work quickly but gently, and document observations in the app.</div>
+  </div>
+
+  <!-- Q29 -->
+  <div class="question-card" style="animation-delay:0.64s">
+    <div class="q-number">Question 29</div>
+    <div class="section-chip">💬 Communication</div>
+    <div class="q-text">A family member keeps interrupting the collection unnecessarily. What is the recommended response?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,29,'D')" data-opt="A"><span class="option-letter">A</span> "Aap side mein raho, kaam karne do mujhe."</button>
+      <button class="option-btn" onclick="answer(this,29,'D')" data-opt="B"><span class="option-letter">B</span> Ask the patient to tell them to leave</button>
+      <button class="option-btn" onclick="answer(this,29,'D')" data-opt="C"><span class="option-letter">C</span> Ignore them and continue working</button>
+      <button class="option-btn" onclick="answer(this,29,'D')" data-opt="D"><span class="option-letter">D</span> "Thank you for being here — it really helps. Could you just hold this for me? That would be very helpful."</button>
+    </div>
+    <div class="feedback" id="fb29">✅ <strong>Correct!</strong> Give them a small role to redirect their energy positively. This is a professional and empathetic technique that keeps everyone involved and calm.</div>
+  </div>
+
+  <!-- Q30 Final -->
+  <div class="question-card" style="animation-delay:0.66s">
+    <div class="q-number">Question 30 — Final Question</div>
+    <div class="section-chip">🏆 Core Values</div>
+    <div class="q-text">Which of the following BEST describes the Atulaya Phlebotomist Standard?</div>
+    <div class="options-grid">
+      <button class="option-btn" onclick="answer(this,30,'C')" data-opt="A"><span class="option-letter">A</span> Speed, volume, and efficiency above all else</button>
+      <button class="option-btn" onclick="answer(this,30,'C')" data-opt="B"><span class="option-letter">B</span> Following doctor orders and completing paperwork accurately</button>
+      <button class="option-btn" onclick="answer(this,30,'C')" data-opt="C"><span class="option-letter">C</span> Patient First · Quality · Integrity · Punctuality — because every sample is connected to someone's health journey</button>
+      <button class="option-btn" onclick="answer(this,30,'C')" data-opt="D"><span class="option-letter">D</span> Cost savings and minimal resource usage</button>
+    </div>
+    <div class="feedback" id="fb30">✅ <strong>Correct!</strong> Patient First. Quality. Integrity. Punctuality. These four pillars define what it means to be an Atulaya phlebotomist. Every sample you collect is connected to someone's health journey — handle with care.</div>
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-area">
+    <button class="submit-btn" id="submitBtn" onclick="submitAssessment()">Submit Assessment</button>
+  </div>
+
+  <!-- Results -->
+  <div class="results-panel" id="resultsPanel">
+    <div class="score-ring">
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <circle class="score-track" cx="70" cy="70" r="60"/>
+        <circle class="score-fill" id="scoreCircle" cx="70" cy="70" r="60"
+          stroke-dasharray="376.99"
+          stroke-dashoffset="376.99"/>
+      </svg>
+      <div class="score-center">
+        <div class="score-pct" id="scorePct">0%</div>
+        <div class="score-label">Score</div>
+      </div>
+    </div>
+
+    <div class="badge" id="resultBadge">–</div>
+    <div class="results-headline" id="resultsHeadline">–</div>
+    <div class="results-sub" id="resultsSub">–</div>
+
+    <div class="results-stats">
+      <div class="stat-box green">
+        <div class="num" id="statCorrect">–</div>
+        <div class="lbl">Correct</div>
+      </div>
+      <div class="stat-box red">
+        <div class="num" id="statWrong">–</div>
+        <div class="lbl">Incorrect</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statSkipped">–</div>
+        <div class="lbl">Unanswered</div>
+      </div>
+    </div>
+
+    <button class="retry-btn" onclick="retryAssessment()">↺ Retry Assessment</button>
+  </div>
+
+</div>
+
+<script>
+  // ── CONFIG: Paste your Google Apps Script Web App URL here ──
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzD12NpojyFk9CYx6pFKuhEQYOde5d5oW6ueT3IVHIx4ujouUbaapnCc56WBQM47Sk/exec';
+
+  const TOTAL = 30;
+  let answers = {};
+  let answered = 0;
+  let participantName = '';
+  let quizStartTime = null;
+
+  function startQuiz() {
+    const nameInput = document.getElementById('participantName').value.trim();
+    if (!nameInput) {
+      document.getElementById('modalError').style.display = 'block';
+      document.getElementById('participantName').focus();
+      return;
+    }
+    participantName = nameInput;
+    quizStartTime = new Date();
+    document.getElementById('startModal').style.display = 'none';
+  }
+
+  function answer(btn, qid, correctOpt) {
+    if (answers[qid]) return; // already answered
+    const card = btn.closest('.question-card');
+    const all = card.querySelectorAll('.option-btn');
+    const chosen = btn.getAttribute('data-opt');
+    const isCorrect = chosen === correctOpt;
+
+    all.forEach(b => {
+      b.disabled = true;
+      const opt = b.getAttribute('data-opt');
+      if (opt === correctOpt) b.classList.add('correct');
+      else if (opt === chosen && !isCorrect) b.classList.add('wrong');
+      else b.classList.add('dimmed');
+    });
+
+    const fb = document.getElementById('fb' + qid);
+    if (fb) {
+      if (!isCorrect) {
+        const letters = ['A','B','C','D'];
+        const opts = Array.from(all);
+        const correctBtn = opts.find(b => b.getAttribute('data-opt') === correctOpt);
+        const correctText = correctBtn ? correctBtn.textContent.trim().replace(/^[A-D]\s*/,'') : '';
+        fb.innerHTML = `❌ <strong>Incorrect.</strong> The correct answer is <strong>${correctOpt}:</strong> ${correctText}`;
+        fb.className = 'feedback show wrong';
+      } else {
+        fb.className = 'feedback show correct';
+      }
+    }
+
+    answers[qid] = isCorrect ? 'correct' : 'wrong';
+    answered++;
+    updateProgress();
+    updateLiveScore();
+  }
+
+  function answerTF(btn, qid, correctVal) {
+    if (answers[qid]) return;
+    const card = btn.closest('.question-card');
+    const all = card.querySelectorAll('.tf-btn');
+    const btnText = btn.textContent.trim();
+    const choseTrue = btnText.startsWith('✅');
+    const isCorrect = (correctVal === 'TRUE') === choseTrue;
+
+    all.forEach((b, i) => {
+      b.disabled = true;
+      const isTrue = b.textContent.trim().startsWith('✅');
+      const shouldBeCorrect = (correctVal === 'TRUE') === isTrue;
+      if (shouldBeCorrect) b.classList.add('correct');
+      else if (b === btn && !isCorrect) b.classList.add('wrong');
+      else b.classList.add('dimmed');
+    });
+
+    const fb = document.getElementById('fb' + qid);
+    if (fb) {
+      fb.className = isCorrect ? 'feedback show correct' : 'feedback show wrong';
+      if (!isCorrect) {
+        const correctWord = correctVal === 'TRUE' ? 'True' : 'False';
+        fb.innerHTML = `❌ <strong>Incorrect.</strong> The correct answer is <strong>${correctWord}</strong>. ${fb.textContent}`;
+      }
+    }
+
+    answers[qid] = isCorrect ? 'correct' : 'wrong';
+    answered++;
+    updateProgress();
+    updateLiveScore();
+  }
+
+  function updateProgress() {
+    const pct = (answered / TOTAL) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = `${answered} of ${TOTAL} answered`;
+  }
+
+  function updateLiveScore() {
+    const correct = Object.values(answers).filter(v => v === 'correct').length;
+    document.getElementById('liveScore').textContent = correct;
+  }
+
+  function submitAssessment() {
+    const correct = Object.values(answers).filter(v => v === 'correct').length;
+    const wrong = Object.values(answers).filter(v => v === 'wrong').length;
+    const skipped = TOTAL - answered;
+    const pct = Math.round((correct / TOTAL) * 100);
+
+    // Animate ring
+    const circumference = 376.99;
+    const offset = circumference - (pct / 100) * circumference;
+    const circle = document.getElementById('scoreCircle');
+    circle.style.strokeDashoffset = offset;
+    if (pct >= 70) circle.classList.add('pass');
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('statCorrect').textContent = correct;
+    document.getElementById('statWrong').textContent = wrong;
+    document.getElementById('statSkipped').textContent = skipped;
+
+    const badge = document.getElementById('resultBadge');
+    const headline = document.getElementById('resultsHeadline');
+    const sub = document.getElementById('resultsSub');
+    let resultLabel = '';
+
+    if (pct >= 90) {
+      badge.className = 'badge pass'; badge.textContent = '🏆 Outstanding';
+      headline.textContent = 'Exceptional Performance!';
+      sub.textContent = 'You have demonstrated an outstanding understanding of Atulaya\'s phlebotomist standards. You are ready to deliver world-class patient care.';
+      resultLabel = 'Outstanding';
+    } else if (pct >= 70) {
+      badge.className = 'badge pass'; badge.textContent = '✅ Passed';
+      headline.textContent = 'Well Done!';
+      sub.textContent = 'You have passed the assessment and demonstrated solid knowledge of Atulaya\'s protocols. Review the questions you missed to sharpen your skills further.';
+      resultLabel = 'Passed';
+    } else {
+      badge.className = 'badge fail'; badge.textContent = '📚 Needs Review';
+      headline.textContent = 'Keep Studying';
+      sub.textContent = 'You have not yet met the passing threshold of 70%. Please review the training material — especially the sections on safety, ethics, and patient handling — and try again.';
+      resultLabel = 'Needs Review';
+    }
+
+    document.getElementById('resultsPanel').classList.add('show');
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    // ── SEND DATA ──
+    if (APPS_SCRIPT_URL && APPS_SCRIPT_URL !== 'YOUR_APPS_SCRIPT_URL_HERE') {
+      const timeTaken = quizStartTime
+        ? Math.round((new Date() - quizStartTime) / 60000) + ' mins'
+        : 'N/A';
+      const payload = {
+        name: participantName,
+        score: correct + ' / ' + TOTAL,
+        percentage: pct + '%',
+        correct: correct,
+        wrong: wrong,
+        skipped: skipped,
+        result: resultLabel,
+        timeTaken: timeTaken,
+        submittedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+      };
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(err => console.error('Submission error:', err));
+    }
+  }
+
+  function retryAssessment() {
+    answers = {};
+    answered = 0;
+    document.getElementById('progressFill').style.width = '0%';
+    document.getElementById('progressLabel').textContent = '0 of 30 answered';
+    document.getElementById('liveScore').textContent = '0';
+    document.getElementById('resultsPanel').classList.remove('show');
+    document.getElementById('submitBtn').disabled = false;
+
+    document.querySelectorAll('.option-btn').forEach(b => {
+      b.disabled = false;
+      b.className = 'option-btn';
+    });
+    document.querySelectorAll('.tf-btn').forEach(b => {
+      b.disabled = false;
+      b.className = 'tf-btn';
+    });
+    document.querySelectorAll('.feedback').forEach(fb => {
+      fb.className = 'feedback';
+    });
+
+    const circle = document.getElementById('scoreCircle');
+    circle.style.strokeDashoffset = '376.99';
+    circle.classList.remove('pass');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
